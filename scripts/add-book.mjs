@@ -128,12 +128,12 @@ function updateReadme(books) {
     const titleCell = book.link
       ? `[${escapeCell(book.title)}](${book.link})`
       : escapeCell(book.title);
-    return `| ${titleCell} | ${escapeCell(book.author)} | ${escapeCell(book.category.pt)} | ${escapeCell(book.status.pt)} | ${ratingText} |`;
+    return `| ${titleCell} | ${escapeCell(book.author)} | ${escapeCell(book.category.en)} | ${escapeCell(book.status.en)} | ${ratingText} |`;
   });
 
   const table = [
     startMarker,
-    '| Título | Autor | Categoria | Status | Nota |',
+    '| Title | Author | Category | Status | Rating |',
     '| --- | --- | --- | --- | --- |',
     ...rows,
     endMarker,
