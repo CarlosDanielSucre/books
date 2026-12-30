@@ -1,0 +1,108 @@
+name: Adicionar Livro / Add Book
+description: Adiciona um livro automaticamente em books.json e na seção /books do portfólio.
+title: "[Book] "
+labels: ["book"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos abaixo. Assim que a Issue for aberta pelo dono do repositório, uma GitHub Action vai atualizar `books.json`, atualizar o `README.md`, comentar aqui e fechar a Issue automaticamente.
+
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: Título do livro
+      placeholder: "Ex.: Refactoring"
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: Nome do autor(a)
+      placeholder: "Ex.: Martin Fowler"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Categoria principal
+      options:
+        - "Sistemas & Dados"
+        - "Java"
+        - "Arquitetura"
+        - "Modelagem"
+        - "Jogos & Loops"
+        - "Carreira & Produto"
+        - "Ficção"
+        - "Outro"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      description: Status atual da leitura
+      options:
+        - "Lendo"
+        - "Lido"
+        - "Quero ler"
+        - "Referência"
+        - "Estante"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Rating
+      description: Nota opcional (1 a 5)
+      options:
+        - "Sem nota"
+        - "5"
+        - "4"
+        - "3"
+        - "2"
+        - "1"
+
+  - type: textarea
+    id: note_pt
+    attributes:
+      label: Note (PT)
+      description: Anotação curta ou opinião em português
+      placeholder: "O que esse livro trouxe de útil ou por que está na estante."
+    validations:
+      required: true
+
+  - type: textarea
+    id: note_en
+    attributes:
+      label: Note (EN)
+      description: Anotação em inglês (opcional — se ficar vazio, usa o texto em PT)
+      placeholder: "Optional English note."
+
+  - type: input
+    id: cover_url
+    attributes:
+      label: Cover URL
+      description: URL HTTPS opcional da capa. Se ficar vazio, a automação tenta buscar na Open Library.
+      placeholder: "https://..."
+
+  - type: input
+    id: accent
+    attributes:
+      label: Accent Color
+      description: Cor hex opcional para a capa/lombada (fallback quando não há imagem)
+      placeholder: "#1e3a8a"
+
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Link HTTPS opcional (site oficial, Goodreads, editora, etc.)
+      placeholder: "https://..."

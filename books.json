@@ -1,0 +1,107 @@
+[
+  {
+    "id": "ddia",
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "category": {
+      "pt": "Sistemas & Dados",
+      "en": "Systems & Data"
+    },
+    "status": {
+      "pt": "Referência",
+      "en": "Reference"
+    },
+    "accent": "#991b1b",
+    "coverUrl": null,
+    "rating": null,
+    "addedAt": "2026-12-18",
+    "note": {
+      "pt": "Fundamentos de consistência, replicação, particionamento e arquitetura de dados.",
+      "en": "Core principles of consistency, replication, partitioning, and data systems."
+    }
+  },
+  {
+    "id": "effective-java",
+    "title": "Effective Java",
+    "author": "Joshua Bloch",
+    "category": {
+      "pt": "Java",
+      "en": "Java"
+    },
+    "status": {
+      "pt": "Referência",
+      "en": "Reference"
+    },
+    "accent": "#1e3a8a",
+    "coverUrl": null,
+    "rating": null,
+    "addedAt": "2026-12-18",
+    "note": {
+      "pt": "Boas práticas idiomáticas, imutabilidade, generics e design de APIs em Java.",
+      "en": "Idiomatic patterns, immutability, generics, and Java API design."
+    }
+  },
+  {
+    "id": "clean-arch",
+    "title": "Clean Architecture",
+    "author": "Robert C. Martin",
+    "category": {
+      "pt": "Arquitetura",
+      "en": "Architecture"
+    },
+    "status": {
+      "pt": "Estante",
+      "en": "Shelf"
+    },
+    "accent": "#065f46",
+    "coverUrl": null,
+    "rating": null,
+    "addedAt": "2026-12-18",
+    "note": {
+      "pt": "Separação de limites entre domínio, regras de aplicação e detalhes de infraestrutura.",
+      "en": "Separating boundaries across domain rules, use cases, and infrastructure details."
+    }
+  },
+  {
+    "id": "ddd",
+    "title": "Domain-Driven Design",
+    "author": "Eric Evans",
+    "category": {
+      "pt": "Modelagem",
+      "en": "Modeling"
+    },
+    "status": {
+      "pt": "Estante",
+      "en": "Shelf"
+    },
+    "accent": "#3730a3",
+    "coverUrl": null,
+    "rating": null,
+    "addedAt": "2026-12-18",
+    "note": {
+      "pt": "Linguagem ubíqua e modelagem de regras complexas de negócio — essencial no domínio fiscal e ERP.",
+      "en": "Ubiquitous language and modeling complex business rules — essential in fiscal & ERP systems."
+    }
+  },
+  {
+    "id": "game-programming-patterns",
+    "title": "Game Programming Patterns",
+    "author": "Robert Nystrom",
+    "category": {
+      "pt": "Jogos & Loops",
+      "en": "Games & Loops"
+    },
+    "status": {
+      "pt": "Estante",
+      "en": "Shelf"
+    },
+    "accent": "#92400e",
+    "coverUrl": null,
+    "rating": null,
+    "addedAt": "2026-12-18",
+    "note": {
+      "pt": "Padrões de game loop, estados e arquitetura desacoplada aplicáveis ao Between Planets.",
+      "en": "Game loop, state patterns, and decoupled architecture relevant to Between Planets."
+    }
+  }
+]

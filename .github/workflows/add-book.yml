@@ -1,0 +1,79 @@
+name: Add Book from Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add-book:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'book')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Parse issue and update books.json
+        id: add_book
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: node scripts/add-book.mjs
+
+      - name: Commit and push updated catalog
+        if: steps.add_book.outputs.changed == 'true'
+        env:
+          BOOK_TITLE: ${{ steps.add_book.outputs.book_title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add books.json README.md
+          git commit -m "chore(books): add $BOOK_TITLE"
+          git push
+
+      - name: Comment and close issue
+        uses: actions/github-script@v7
+        env:
+          ADDED_STATUS: ${{ steps.add_book.outputs.status }}
+          BOOK_TITLE: ${{ steps.add_book.outputs.book_title }}
+          BOOK_ID: ${{ steps.add_book.outputs.book_id }}
+          BOOK_COVER: ${{ steps.add_book.outputs.cover_url }}
+        with:
+          script: |
+            const status = process.env.ADDED_STATUS;
+            const title = process.env.BOOK_TITLE;
+            const id = process.env.BOOK_ID;
+            const cover = process.env.BOOK_COVER;
+
+            let body;
+            if (status === 'duplicate') {
+              body = `ℹ️ O livro **${title}** já existe em \`books.json\` (id: \`${id}\`). Nenhuma alteração foi feita.`;
+            } else {
+              const coverNote = cover ? `\n- Capa encontrada: ${cover}` : '\n- Capa: usando lombada estilizada padrão.';
+              body = `✅ Livro **${title}** adicionado em \`books.json\` (id: \`${id}\`).${coverNote}\n\nEle já aparecerá automaticamente na seção \`/books\` do portfólio.`;
+            }
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed',
+            });
