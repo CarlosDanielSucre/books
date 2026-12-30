@@ -2,7 +2,7 @@ name: Add Book from Issue
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [opened, labeled, reopened]
 
 permissions:
   contents: write
@@ -12,7 +12,10 @@ jobs:
   add-book:
     if: >-
       github.event.issue.user.login == github.repository_owner &&
-      contains(github.event.issue.labels.*.name, 'book')
+      (
+        contains(github.event.issue.labels.*.name, 'book') ||
+        startsWith(github.event.issue.title, '[Book]')
+      )
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
