@@ -4,8 +4,8 @@ Public bookshelf powering the `/books` section on [`carlosdanielsucre.github.io`
 
 ## How to add a book
 
-1. Open a new Issue using the **Adicionar Livro / Add Book** template.
-2. Fill in the title, author, category, status, and note.
+1. Open a new Issue using the **Add Book** template.
+2. Fill in the title, author, category, status, and note in English.
 3. Once opened by the repository owner, the GitHub Action [`.github/workflows/add-book.yml`](.github/workflows/add-book.yml) will:
    - Parse the Issue fields with [`scripts/add-book.mjs`](scripts/add-book.mjs);
    - Try to fetch a cover image from Open Library if `Cover URL` is left blank;

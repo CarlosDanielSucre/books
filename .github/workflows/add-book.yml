@@ -61,10 +61,10 @@ jobs:
 
             let body;
             if (status === 'duplicate') {
-              body = `ℹ️ O livro **${title}** já existe em \`books.json\` (id: \`${id}\`). Nenhuma alteração foi feita.`;
+              body = `ℹ️ **${title}** is already in \`books.json\` (id: \`${id}\`). No changes were made.`;
             } else {
-              const coverNote = cover ? `\n- Capa encontrada: ${cover}` : '\n- Capa: usando lombada estilizada padrão.';
-              body = `✅ Livro **${title}** adicionado em \`books.json\` (id: \`${id}\`).${coverNote}\n\nEle já aparecerá automaticamente na seção \`/books\` do portfólio.`;
+              const coverNote = cover ? `\n- Cover found: ${cover}` : '\n- Cover: using fallback typographic cover.';
+              body = `✅ Added **${title}** to \`books.json\` (id: \`${id}\`).${coverNote}\n\nIt will appear automatically on the \`/books\` section of the site.`;
             }
 
             await github.rest.issues.createComment({

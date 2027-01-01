@@ -6,21 +6,34 @@ const README_PATH = path.resolve(process.cwd(), 'README.md');
 const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT;
 
 const CATEGORY_MAP = {
+  'Systems & Data': { pt: 'Sistemas & Dados', en: 'Systems & Data' },
   'Sistemas & Dados': { pt: 'Sistemas & Dados', en: 'Systems & Data' },
   Java: { pt: 'Java', en: 'Java' },
+  Architecture: { pt: 'Arquitetura', en: 'Architecture' },
   Arquitetura: { pt: 'Arquitetura', en: 'Architecture' },
+  Modeling: { pt: 'Modelagem', en: 'Modeling' },
   Modelagem: { pt: 'Modelagem', en: 'Modeling' },
+  'Games & Loops': { pt: 'Jogos & Loops', en: 'Games & Loops' },
   'Jogos & Loops': { pt: 'Jogos & Loops', en: 'Games & Loops' },
+  'Career & Product': { pt: 'Carreira & Produto', en: 'Career & Product' },
   'Carreira & Produto': { pt: 'Carreira & Produto', en: 'Career & Product' },
+  'Personal Development': { pt: 'Desenvolvimento Pessoal', en: 'Personal Development' },
+  Fiction: { pt: 'Ficção', en: 'Fiction' },
   'Ficção': { pt: 'Ficção', en: 'Fiction' },
+  Other: { pt: 'Outro', en: 'Other' },
   Outro: { pt: 'Outro', en: 'Other' },
 };
 
 const STATUS_MAP = {
+  Reading: { pt: 'Lendo', en: 'Reading' },
   Lendo: { pt: 'Lendo', en: 'Reading' },
+  Read: { pt: 'Lido', en: 'Read' },
   Lido: { pt: 'Lido', en: 'Read' },
+  'Want to read': { pt: 'Quero ler', en: 'Want to read' },
   'Quero ler': { pt: 'Quero ler', en: 'Want to read' },
+  Reference: { pt: 'Referência', en: 'Reference' },
   'Referência': { pt: 'Referência', en: 'Reference' },
+  Shelf: { pt: 'Estante', en: 'Shelf' },
   Estante: { pt: 'Estante', en: 'Shelf' },
 };
 
@@ -153,14 +166,16 @@ async function main() {
     throw new Error('Both Title and Author fields are required in the issue form.');
   }
 
-  const categoryRaw = (fields['category'] || 'Outro').trim();
-  const statusRaw = (fields['status'] || 'Estante').trim();
+  const categoryRaw = (fields['category'] || 'Other').trim();
+  const statusRaw = (fields['status'] || 'Shelf').trim();
   const ratingRaw = (fields['rating'] || '').trim();
-  const notePt = (fields['note (pt)'] || '').trim() || `${title} — ${author}.`;
-  const noteEn = (fields['note (en)'] || '').trim() || notePt;
-  const reviewPt = (fields['review (pt)'] || '').trim();
-  const reviewEn = (fields['review (en)'] || '').trim() || reviewPt;
-  const review = reviewPt || reviewEn ? { pt: reviewPt || reviewEn, en: reviewEn || reviewPt } : null;
+  const singleNote = (fields['note'] || '').trim();
+  const noteEn = singleNote || (fields['note (en)'] || '').trim() || (fields['note (pt)'] || '').trim() || `${title} — ${author}.`;
+  const notePt = singleNote || (fields['note (pt)'] || '').trim() || noteEn;
+  const singleReview = (fields['review'] || '').trim();
+  const reviewEn = singleReview || (fields['review (en)'] || '').trim() || (fields['review (pt)'] || '').trim();
+  const reviewPt = singleReview || (fields['review (pt)'] || '').trim() || reviewEn;
+  const review = reviewEn ? { pt: reviewPt, en: reviewEn } : null;
   const link = safeHttpsUrl(fields['link']);
 
   const parsedRating = /^[1-5]$/.test(ratingRaw) ? Number(ratingRaw) : null;

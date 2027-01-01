@@ -1,19 +1,19 @@
-name: Adicionar Livro / Add Book
-description: Adiciona um livro automaticamente em books.json e na seção /books do portfólio.
+name: Add Book
+description: Automatically adds a book to books.json and the /books section of the portfolio.
 title: "[Book] "
 labels: ["book"]
 body:
   - type: markdown
     attributes:
       value: |
-        Preencha os campos abaixo. Assim que a Issue for aberta pelo dono do repositório, uma GitHub Action vai atualizar `books.json`, atualizar o `README.md`, comentar aqui e fechar a Issue automaticamente.
+        Fill in the fields below in English. Once opened by the repository owner, a GitHub Action will update `books.json`, update `README.md`, comment here, and close this issue automatically.
 
   - type: input
     id: title
     attributes:
       label: Title
-      description: Título do livro
-      placeholder: "Ex.: Refactoring"
+      description: Book title
+      placeholder: "e.g. Refactoring"
     validations:
       required: true
 
@@ -21,8 +21,8 @@ body:
     id: author
     attributes:
       label: Author
-      description: Nome do autor(a)
-      placeholder: "Ex.: Martin Fowler"
+      description: Author name
+      placeholder: "e.g. Martin Fowler"
     validations:
       required: true
 
@@ -30,16 +30,17 @@ body:
     id: category
     attributes:
       label: Category
-      description: Categoria principal
+      description: Primary category
       options:
-        - "Sistemas & Dados"
+        - "Systems & Data"
         - "Java"
-        - "Arquitetura"
-        - "Modelagem"
-        - "Jogos & Loops"
-        - "Carreira & Produto"
-        - "Ficção"
-        - "Outro"
+        - "Architecture"
+        - "Modeling"
+        - "Games & Loops"
+        - "Career & Product"
+        - "Personal Development"
+        - "Fiction"
+        - "Other"
     validations:
       required: true
 
@@ -47,13 +48,13 @@ body:
     id: status
     attributes:
       label: Status
-      description: Status atual da leitura
+      description: Current reading status
       options:
-        - "Lendo"
-        - "Lido"
-        - "Quero ler"
-        - "Referência"
-        - "Estante"
+        - "Reading"
+        - "Read"
+        - "Want to read"
+        - "Reference"
+        - "Shelf"
     validations:
       required: true
 
@@ -61,9 +62,9 @@ body:
     id: rating
     attributes:
       label: Rating
-      description: Nota opcional (1 a 5)
+      description: Optional rating (1 to 5)
       options:
-        - "Sem nota"
+        - "No rating"
         - "5"
         - "4"
         - "3"
@@ -71,52 +72,38 @@ body:
         - "1"
 
   - type: textarea
-    id: note_pt
+    id: note
     attributes:
-      label: Note (PT)
-      description: Anotação curta ou opinião em português
-      placeholder: "O que esse livro trouxe de útil ou por que está na estante."
+      label: Note
+      description: Short note or takeaway in English
+      placeholder: "Why this book is on my shelf or what stood out."
     validations:
       required: true
 
   - type: textarea
-    id: note_en
+    id: review
     attributes:
-      label: Note (EN)
-      description: Anotação em inglês (opcional — se ficar vazio, usa o texto em PT)
-      placeholder: "Optional English note."
-
-  - type: textarea
-    id: review_pt
-    attributes:
-      label: Review (PT)
-      description: Review completa opcional em português (pode adicionar depois)
-      placeholder: "Opcional — deixe vazio para preencher depois."
-
-  - type: textarea
-    id: review_en
-    attributes:
-      label: Review (EN)
-      description: Optional full review in English
-      placeholder: "Optional — if blank, falls back to Review (PT)."
+      label: Review
+      description: Optional full review in English (can also be added later)
+      placeholder: "Optional — leave blank to write later."
 
   - type: input
     id: cover_url
     attributes:
       label: Cover URL
-      description: URL HTTPS opcional da capa. Se ficar vazio, a automação tenta buscar na Open Library.
+      description: Optional HTTPS cover image URL. If left blank, the automation looks up Open Library.
       placeholder: "https://..."
 
   - type: input
     id: accent
     attributes:
       label: Accent Color
-      description: Cor hex opcional para a capa/lombada (fallback quando não há imagem)
+      description: Optional hex color used as fallback cover background
       placeholder: "#1e3a8a"
 
   - type: input
     id: link
     attributes:
       label: Link
-      description: Link HTTPS opcional (site oficial, Goodreads, editora, etc.)
+      description: Optional HTTPS link (publisher, Amazon, Goodreads, etc.)
       placeholder: "https://..."
