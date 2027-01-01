@@ -86,6 +86,20 @@ body:
       description: Anotação em inglês (opcional — se ficar vazio, usa o texto em PT)
       placeholder: "Optional English note."
 
+  - type: textarea
+    id: review_pt
+    attributes:
+      label: Review (PT)
+      description: Review completa opcional em português (pode adicionar depois)
+      placeholder: "Opcional — deixe vazio para preencher depois."
+
+  - type: textarea
+    id: review_en
+    attributes:
+      label: Review (EN)
+      description: Optional full review in English
+      placeholder: "Optional — if blank, falls back to Review (PT)."
+
   - type: input
     id: cover_url
     attributes:

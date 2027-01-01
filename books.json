@@ -12,14 +12,15 @@
       "en": "Reading"
     },
     "accent": "#155e75",
-    "coverUrl": "https://covers.openlibrary.org/b/id/8305903-M.jpg",
+    "coverUrl": "https://covers.openlibrary.org/b/id/8305903-L.jpg",
     "rating": null,
     "addedAt": "2026-12-30",
     "link": "https://www.amazon.com.br/Cant-Hurt-Me-Master-Your/dp/1544512279/ref=sr_1_2?crid=2Y35Y8KQC879F&dib=eyJ2IjoiMSJ9.fw-U1H3_pFdV7Gd7Loz-FDx2j6XzQsMgwUMVsRWQnHqUKWD2omSsGYlFvsce9Z4lb3HjiysmQIoJsXbfrVs1f1KFgJiivktRku3Qm_VgpUvNBEsvQ7_cCG3SRLJNyUXgwDIQMl6b35M71unXjJfawTt5LhXfjEF0bFQp0qSxypkhXnV2WqI2q2jXbH3x3VA0tJhsa8Se2LLCthxg1h_KSCQfpIpEyjjuA5XLvQXacyb2WOpnSPyLtej0hKq2lK37AfX9o74F2eJUe3WegXWWVFowsZ6gD1hMj7Ey-Tq4zbU.6wPJzS0xert1VgpVEV5khiJyl7GjYOw3cNUx4ElDeZY&dib_tag=se&keywords=cant%2Bhurt%2Bme&qid=1798624750&sprefix=cant%2Bhurt%2Caps%2C216&sr=8-2&ufe=app_do%3Aamzn1.fos.2cac4462-e4ae-4f90-bce2-96d9085be8be&th=1",
     "note": {
       "pt": "Lendo no momento",
       "en": "Reading"
-    }
+    },
+    "review": null
   },
   {
     "id": "ddia",
@@ -34,13 +35,14 @@
       "en": "Reference"
     },
     "accent": "#991b1b",
-    "coverUrl": null,
+    "coverUrl": "https://covers.openlibrary.org/b/id/8434671-L.jpg",
     "rating": null,
     "addedAt": "2026-12-18",
     "note": {
       "pt": "Fundamentos de consistência, replicação, particionamento e arquitetura de dados.",
       "en": "Core principles of consistency, replication, partitioning, and data systems."
-    }
+    },
+    "review": null
   },
   {
     "id": "effective-java",
@@ -55,13 +57,14 @@
       "en": "Reference"
     },
     "accent": "#1e3a8a",
-    "coverUrl": null,
+    "coverUrl": "https://covers.openlibrary.org/b/id/1176573-L.jpg",
     "rating": null,
     "addedAt": "2026-12-18",
     "note": {
       "pt": "Boas práticas idiomáticas, imutabilidade, generics e design de APIs em Java.",
       "en": "Idiomatic patterns, immutability, generics, and Java API design."
-    }
+    },
+    "review": null
   },
   {
     "id": "clean-arch",
@@ -76,13 +79,14 @@
       "en": "Shelf"
     },
     "accent": "#065f46",
-    "coverUrl": null,
+    "coverUrl": "https://covers.openlibrary.org/b/id/8605114-L.jpg",
     "rating": null,
     "addedAt": "2026-12-18",
     "note": {
       "pt": "Separação de limites entre domínio, regras de aplicação e detalhes de infraestrutura.",
       "en": "Separating boundaries across domain rules, use cases, and infrastructure details."
-    }
+    },
+    "review": null
   },
   {
     "id": "ddd",
@@ -97,13 +101,14 @@
       "en": "Shelf"
     },
     "accent": "#3730a3",
-    "coverUrl": null,
+    "coverUrl": "https://covers.openlibrary.org/b/id/5548424-L.jpg",
     "rating": null,
     "addedAt": "2026-12-18",
     "note": {
       "pt": "Linguagem ubíqua e modelagem de regras complexas de negócio — essencial no domínio fiscal e ERP.",
       "en": "Ubiquitous language and modeling complex business rules — essential in fiscal & ERP systems."
-    }
+    },
+    "review": null
   },
   {
     "id": "game-programming-patterns",
@@ -118,12 +123,13 @@
       "en": "Shelf"
     },
     "accent": "#92400e",
-    "coverUrl": null,
+    "coverUrl": "https://covers.openlibrary.org/b/id/8566115-L.jpg",
     "rating": null,
     "addedAt": "2026-12-18",
     "note": {
       "pt": "Padrões de game loop, estados e arquitetura desacoplada aplicáveis ao Between Planets.",
       "en": "Game loop, state patterns, and decoupled architecture relevant to Between Planets."
-    }
+    },
+    "review": null
   }
 ]

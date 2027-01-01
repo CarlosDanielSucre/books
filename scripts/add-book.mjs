@@ -108,7 +108,7 @@ async function fetchOpenLibraryCover(title, author) {
     if (!response.ok) return null;
     const data = await response.json();
     const coverId = data?.docs?.[0]?.cover_i;
-    return coverId ? `https://covers.openlibrary.org/b/id/${coverId}-M.jpg` : null;
+    return coverId ? `https://covers.openlibrary.org/b/id/${coverId}-L.jpg` : null;
   } catch {
     return null;
   }
@@ -158,6 +158,9 @@ async function main() {
   const ratingRaw = (fields['rating'] || '').trim();
   const notePt = (fields['note (pt)'] || '').trim() || `${title} — ${author}.`;
   const noteEn = (fields['note (en)'] || '').trim() || notePt;
+  const reviewPt = (fields['review (pt)'] || '').trim();
+  const reviewEn = (fields['review (en)'] || '').trim() || reviewPt;
+  const review = reviewPt || reviewEn ? { pt: reviewPt || reviewEn, en: reviewEn || reviewPt } : null;
   const link = safeHttpsUrl(fields['link']);
 
   const parsedRating = /^[1-5]$/.test(ratingRaw) ? Number(ratingRaw) : null;
@@ -202,6 +205,7 @@ async function main() {
     addedAt: new Date().toISOString().slice(0, 10),
     ...(link ? { link } : {}),
     note: { pt: notePt, en: noteEn },
+    review,
   };
 
   const updatedBooks = [newBook, ...existing];
