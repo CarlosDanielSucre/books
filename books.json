@@ -1,5 +1,27 @@
 [
   {
+    "id": "the-adventures-of-tom-sawyer",
+    "title": "The adventures of Tom Sawyer",
+    "author": "Mark Twain",
+    "category": {
+      "pt": "Ficção",
+      "en": "Fiction"
+    },
+    "status": {
+      "pt": "Lido",
+      "en": "Read"
+    },
+    "accent": "#155e75",
+    "coverUrl": "https://covers.openlibrary.org/b/id/12043351-L.jpg",
+    "rating": 5,
+    "addedAt": "2027-01-01",
+    "note": {
+      "pt": "Primeiro livro lido, uma experiência maravilhosa.",
+      "en": "Primeiro livro lido, uma experiência maravilhosa."
+    },
+    "review": null
+  },
+  {
     "id": "can-t-hurt-me",
     "title": "Can't hurt me",
     "author": "David Goggins",
